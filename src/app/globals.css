@@ -1,0 +1,158 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #15202b;
+  --muted: #5b6b7c;
+  --border: #d7dee7;
+  --accent: #0f6e56;
+  --accent-hover: #0b5744;
+  --ok: #0f6e56;
+  --fail: #b42318;
+  --code-bg: #0f1720;
+  --code-text: #e8eef5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, #e8f2ee 0%, transparent 42%),
+    linear-gradient(180deg, #eef2f6 0%, var(--bg) 100%);
+  color: var(--text);
+  font-family:
+    "Segoe UI",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  line-height: 1.5;
+}
+
+code,
+pre {
+  font-family:
+    ui-monospace,
+    "Cascadia Code",
+    "Segoe UI Mono",
+    Consolas,
+    monospace;
+}
+
+.dashboard {
+  width: min(720px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+}
+
+.dashboard__header h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+.dashboard__header p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 42rem;
+}
+
+.dashboard__actions {
+  margin: 1.75rem 0 1.5rem;
+}
+
+.dashboard__actions button {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+}
+
+.dashboard__actions button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.dashboard__actions button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.dashboard__result h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.result-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.result-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.result-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.fail {
+  color: var(--fail);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--fail);
+  margin: 0 0 1rem;
+}
+
+.json-block {
+  margin: 0;
+  overflow-x: auto;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 560px) {
+  .result-meta {
+    grid-template-columns: 1fr;
+  }
+}
